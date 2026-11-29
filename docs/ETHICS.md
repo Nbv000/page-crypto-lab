@@ -1,0 +1,16 @@
+# Ethics and scope
+
+* This repository studies a *mechanism class*, not a product. No vendor is
+  named; no sample of any protected software is included; nothing here
+  circumvents shipping software.
+* The motivating analysis was performed under explicit authorization.
+* The toy protector (`veil/`) is original, synthetic code; the analyst
+  tooling (`bypass/`) runs only against it.
+* Reproducing the native-layer techniques against software you do not own
+  — or whose terms you operate under — is your responsibility and your
+  authorization's problem, not this repo's.
+* Defender value is a first-class output: the warming pattern is itself
+  detectable (anomalous protection churn, single-page fault storms from
+  one thread, APC-shaped probes), and known-plaintext recovery is cheap
+  to break by binding keystreams to build identity.
+* Report vulnerabilities in real products to their owners.
