@@ -1,5 +1,7 @@
 # page-crypto-lab
 
+[![tests](https://github.com/Nbv000/page-crypto-lab/actions/workflows/tests.yml/badge.svg)](https://github.com/Nbv000/page-crypto-lab/actions/workflows/tests.yml)
+
 Reverse-engineering a **page-granular code-protection scheme**: the
 methodology, a synthetic reproduction of the mechanism, and the analyst
 toolkit that recovers the plaintext without ever extracting a key.

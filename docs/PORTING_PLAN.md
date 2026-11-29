@@ -40,6 +40,7 @@ are already there) plus a human summary like `examples/demo.py`.
   start fresh, with no carry-over;
 * the demo must run from a clean checkout with the standard library only.
 
-## 6. CI
+## 6. CI — done
 
-Run `tools/run_tests.py` on Python 3.9–3.13; the suite is fast (< 5 s).
+`.github/workflows/tests.yml` runs the suite on Python 3.9–3.13 for every
+push and pull request; the suite is fast (< 5 s).
