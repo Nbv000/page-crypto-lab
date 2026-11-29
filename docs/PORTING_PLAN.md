@@ -42,5 +42,5 @@ are already there) plus a human summary like `examples/demo.py`.
 
 ## 6. CI — done
 
-`.github/workflows/tests.yml` runs the suite on Python 3.9–3.13 for every
+`.github/workflows/tests.yml` runs the suite on Python 3.10–3.13 for every
 push and pull request; the suite is fast (< 5 s).

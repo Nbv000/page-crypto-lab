@@ -21,7 +21,7 @@ The repository is two halves of one story:
 | `bypass/` | the **analyst** (research side) | known-plaintext keystream recovery, real-fault page warming, an offline image + ledger rebuild, a cross-build portability classifier with a fail-closed sha-gate |
 
 Everything is synthetic and self-contained: **no real binaries, no real
-targets, no vendor names, no platform APIs** — plain Python (>= 3.9),
+targets, no vendor names, no platform APIs** — plain Python (>= 3.10),
 standard library only. The methodology was developed during an authorized
 engagement; identifying details are deliberately absent
 ([docs/ETHICS.md](docs/ETHICS.md)).
