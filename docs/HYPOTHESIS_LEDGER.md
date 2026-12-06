@@ -18,6 +18,16 @@ Closed rows stay — a ledger that forgets its dead ends re-tests them.
 | H11 | the recovered table decrypts the next build | offline cross-build classification against a plaintext sample | family-dependent | portable vs build-bound is a property of the scheme; classify, don't assume |
 | H12 | a static bridge exists from the host module to the protector | full reference scan of the host | falsified | bootstrap happens below static visibility |
 
+## Native layer (closed on the real OS, not the model)
+
+| # | hypothesis | falsifiable test | outcome | lesson |
+|---|---|---|---|---|
+| N1 | an outside read can trigger the target's decryptor | `ReadProcessMemory` on a cold `PAGE_NOACCESS` page | **falsified** | the kernel copy path returns `ERROR_PARTIAL_COPY` without ever running the target's user-mode handler — only the target's own threads can fault it in |
+| N2 | a cold page is indistinguishable from a warm one from outside | `VirtualQueryEx` on both | **falsified** | `PAGE_NOACCESS` vs `PAGE_EXECUTE_READ`/`READWRITE`; protection churn is externally observable |
+| N3 | the fault → decrypt → resume loop can live in a pure-Python handler | register a ctypes VEH, fault via `msvcrt.memcpy` (GIL released) | **verified live** | a genuine `0xC0000005` dispatches to the handler; `EXCEPTION_CONTINUE_EXECUTION` resumes the faulting instruction |
+| N4 | `EXCEPTION_RECORD.ExceptionInformation` can be declared as `ULONG[15]` | pass a 64-bit fault address through the struct | **falsified the hard way (crash)** | it is `ULONG_PTR[15]`; a 32-bit declaration silently truncates the fault address, the handler disowns the page, and the process dies — the pointer-size class of bugs that `tests/test_winapi_contract.py` now pins |
+| N5 | a fault from inside a foreign call with the GIL released can be handled from Python | the N3 run under load, with a cooling thread active | **verified live** | the trampoline re-acquires the GIL cleanly; no deadlock, no lost exceptions |
+
 ## Reproducible in this lab
 
 | row | where |
@@ -28,3 +38,7 @@ Closed rows stay — a ledger that forgets its dead ends re-tests them.
 | H9 | `tests/test_recover.py::test_unrecoverable_page_reported_not_recovered` |
 | H10 | `tests/test_process.py::test_state_pages_zero_mapped_at_boot` |
 | H11 | `tests/test_crossbuild.py` (all four verdicts) |
+| N1 | `tests/test_native_live.py::test_cold_page_is_noaccess_and_unreadable_raw` |
+| N2 | `tests/test_native_live.py::test_cooling_reencrypts_page` |
+| N3, N5 | `tests/test_native_live.py::test_warm_is_a_real_access_violation` and the demo's warm acks (`code: 0xC0000005`) |
+| N4 | `tests/test_winapi_contract.py::test_exception_information_is_pointer_sized` |

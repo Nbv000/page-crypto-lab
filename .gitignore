@@ -7,3 +7,10 @@ dist/
 build/
 *.egg-info/
 .venv/
+
+# generated native artifacts — never commit binaries
+examples/out/
+*.exe
+*.dll
+*.bin
+*.dmp
