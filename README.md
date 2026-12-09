@@ -29,8 +29,9 @@ real cross-process reads — on Windows 64-bit, with **no compiler, no
 third-party packages and no binaries in git**: the PE file is emitted at
 run time and the host process is the Python interpreter itself. No real
 binaries, no real targets, no vendor names. The methodology was
-developed during an authorized engagement; identifying details are
-deliberately absent ([docs/ETHICS.md](docs/ETHICS.md)).
+developed during an independent, self-directed research project;
+identifying details are deliberately absent
+([docs/ETHICS.md](docs/ETHICS.md)).
 
 ## Quick start
 
