@@ -3,7 +3,8 @@
 * This repository studies a *mechanism class*, not a product. No vendor is
   named; no sample of any protected software is included; nothing here
   circumvents shipping software.
-* The motivating analysis was performed under explicit authorization.
+* The motivating analysis was an independent, self-directed research
+  project; no vendor authorized or endorses it.
 * The toy protector (`veil/`) is original, synthetic code; the analyst
   tooling (`bypass/`) runs only against targets this repository
   generates — the model process or the native host process. The native
